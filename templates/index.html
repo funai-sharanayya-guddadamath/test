@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cloud Run App</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+        input { width: 80%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background-color: #4285F4; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #357ae8; }
+        #response { margin-top: 20px; padding: 10px; background-color: #e8f0fe; border-radius: 5px; display: none; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="https://www.gstatic.com/images/branding/product/2x/google_cloud_64dp.png" alt="Cloud Run Logo" width="64">
+        <h2>Cloud Run Python App</h2>
+        <p>Type something below to send it to your Python backend:</p>
+        
+        <input type="text" id="userInput" placeholder="Hello Python!">
+        <br>
+        <button onclick="sendData()">Send to Backend</button>
+
+        <div id="response"></div>
+    </div>
+
+    <script>
+        async function sendData() {
+            const input = document.getElementById('userInput').value;
+            const responseDiv = document.getElementById('response');
+            
+            // This calls your Python '/data' route
+            const res = await fetch('/data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: input })
+            });
+
+            const data = await res.json();
+            
+            // Show the result from Python
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = `<strong>Backend says:</strong><br> ${data.message} <br> <em>(You sent: ${data.your_data.message})</em>`;
+        }
+    </script>
+</body>
+</html>
